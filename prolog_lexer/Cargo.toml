@@ -1,0 +1,11 @@
+[package]
+name = "prolog_lexer"
+version = "0.0.0"
+edition = "2024"
+
+[features]
+num = ["prolog_term/num"]
+rug = ["prolog_term/rug"]
+
+[dependencies]
+prolog_term = { path = "../prolog_term", default-features = false }

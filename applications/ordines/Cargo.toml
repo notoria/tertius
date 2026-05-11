@@ -1,0 +1,34 @@
+[package]
+name = "ordines"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[features]
+default = ["bootstrapped", "interrupt", "terminal"]
+# default = ["interrupt", "terminal", "memory"]
+freestanding = []
+bootstrapped = []
+num = ["prolog_machine/num"]
+rug = ["prolog_machine/rug"]
+cell32 = ["prolog_machine/cell32"]
+cell64 = ["prolog_machine/cell64"]
+terminal = ["prolog_machine/terminal"]
+level = ["prolog_machine/level"]
+linear = ["prolog_machine/linear"]
+native = ["prolog_machine/native"]
+interrupt = ["prolog_machine/interrupt", "signal-hook"]
+memory = ["prolog_machine/memory", "prolog_allocator"]
+jemalloc = ["tikv-jemallocator"]
+
+[dependencies]
+log = "0.4.0"
+env_logger = "0.11.0"
+tikv-jemallocator = { version = "0.6.0", default-features = false, optional = true }
+prolog_allocator = { path = "../../prolog_allocator", optional = true }
+prolog_machine = { path = "../../prolog_machine", default-features = false }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+signal-hook = { version = "0.3.0", optional = true }

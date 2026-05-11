@@ -1,0 +1,16 @@
+[package]
+name = "prolog_parser"
+version = "0.0.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[features]
+num = ["prolog_term/num"]
+rug = ["prolog_term/rug"]
+
+[dependencies]
+# log = "0.4"
+prolog_term = { path = "../prolog_term", default-features = false }
+prolog_lexer = { path = "../prolog_lexer", default-features = false }

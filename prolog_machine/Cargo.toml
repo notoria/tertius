@@ -1,0 +1,33 @@
+[package]
+name = "prolog_machine"
+version = "0.0.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[features]
+cell32 = []
+cell64 = []
+num = ["prolog/num"]
+rug = ["prolog/rug"]
+terminal = ["crossterm"]
+interrupt = []
+memory = []
+level = []
+linear = []
+native = ["warren_machine"]
+
+[dependencies]
+log = "0.4.0"
+prolog = { path = "../prolog", default-features = false }
+# prolog_term = { path = "../prolog_term", default-features = false }
+# prolog_lexer = { path = "../prolog_lexer", default-features = false }
+# prolog_parser = { path = "../prolog_parser", default-features = false }
+prolog_stream = { path = "../prolog_stream" }
+warren_machine = { path = "../warren_machine", default-features = false, optional = true }
+hashbrown = { version = "0.16.0", default-features = false, features = ["inline-more", "default-hasher"] }
+either = { version = "^1.0", default-features = false }
+
+[target.'cfg(not(any(target_arch = "wasm32", target_os = "android")))'.dependencies]
+crossterm = { version = "0.29.0", default-features = false, features = ["events"], optional = true }

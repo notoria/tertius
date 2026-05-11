@@ -1,0 +1,42 @@
+[workspace]
+members = [
+    "prolog_allocator",
+    "prolog_stream",
+    "prolog_integer",
+    "prolog_number",
+    "prolog_term",
+    "prolog_unicode",
+    "prolog_lexer",
+    "prolog_parser",
+    "prolog",
+    "prolog_machine",
+    "warren_machine",
+    # "applications/orders",
+    "applications/ordines"
+]
+exclude = []
+resolver = "2"
+
+[profile.dev]
+incremental = false
+# panic = 'abort'
+
+[profile.release]
+opt-level = 3
+debug = true
+split-debuginfo = 'off'  # Platform-specific.
+debug-assertions = false
+overflow-checks = false
+lto = true
+panic = 'unwind'
+incremental = false
+codegen-units = 1
+rpath = false
+
+[profile.size]
+inherits = "release"
+opt-level = "s"
+# debug-assertions = true
+# debug = false
+# strip = true
+# panic = 'abort'
